@@ -1,0 +1,11 @@
+datasets>=2.18.0
+huggingface-hub>=0.23.0
+transformers>=4.41.0
+openai>=1.30.0
+gradio>=4.31.0
+pandas>=2.1.0
+sacrebleu>=2.4.0
+tqdm>=4.66.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+torch>=2.2.0

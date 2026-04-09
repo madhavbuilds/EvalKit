@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+evalkit/__init__.py
+evalkit/loaders.py
+evalkit/metrics.py
+evalkit/models.py
+evalkit/runner.py
+evalkit.egg-info/PKG-INFO
+evalkit.egg-info/SOURCES.txt
+evalkit.egg-info/dependency_links.txt
+evalkit.egg-info/entry_points.txt
+evalkit.egg-info/requires.txt
+evalkit.egg-info/top_level.txt
+tests/test_metrics.py

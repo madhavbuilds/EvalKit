@@ -1,0 +1,85 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvalKit Question Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "language",
+    "script",
+    "category",
+    "domain",
+    "difficulty",
+    "prompt",
+    "reference_answer",
+    "choices",
+    "correct_choice",
+    "eval_type",
+    "source",
+    "tags"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique question id, e.g. hi_instruct_001"
+    },
+    "language": {
+      "type": "string",
+      "enum": ["hindi", "gujarati", "marathi", "tamil", "bengali"]
+    },
+    "script": {
+      "type": "string",
+      "enum": ["native", "roman"]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "instruction_following",
+        "real_world",
+        "cultural",
+        "hinglish",
+        "safety"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["governance", "law", "health", "education", "culture", "safety"]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard"]
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "reference_answer": {
+      "type": ["string", "null"]
+    },
+    "choices": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "correct_choice": {
+      "type": ["string", "null"],
+      "enum": ["A", "B", "C", "D", null]
+    },
+    "eval_type": {
+      "type": "string",
+      "enum": ["mcq", "exact_match", "llm_judge", "bleu"]
+    },
+    "source": {
+      "type": "string",
+      "enum": ["human_authored", "upsc", "state_exam", "synthetic"]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
