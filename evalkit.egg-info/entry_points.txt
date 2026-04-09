@@ -1,0 +1,2 @@
+[console_scripts]
+evalkit = evalkit.runner:main

@@ -1,0 +1,146 @@
+Metadata-Version: 2.4
+Name: evalkit
+Version: 0.1.0
+Summary: EvalKit: Indic instruction-tuned LLM benchmark
+Author: EvalKit Contributors
+License: MIT
+Project-URL: Homepage, https://github.com/evalkit/evalkit
+Project-URL: Repository, https://github.com/evalkit/evalkit
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: datasets>=2.18.0
+Requires-Dist: huggingface-hub>=0.23.0
+Requires-Dist: transformers>=4.41.0
+Requires-Dist: openai>=1.30.0
+Requires-Dist: gradio>=4.31.0
+Requires-Dist: pandas>=2.1.0
+Requires-Dist: sacrebleu>=2.4.0
+Requires-Dist: tqdm>=4.66.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: requests>=2.31.0
+Requires-Dist: torch>=2.2.0
+
+﻿# EvalKit
+
+**India's first open benchmark for instruction-tuned LLMs in Indic languages.**
+
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![HuggingFace Dataset](https://img.shields.io/badge/dataset-HuggingFace-orange.svg)](https://huggingface.co/datasets/evalkit/indic-instruct-v1)
+
+EvalKit addresses a real gap in India's AI evaluation ecosystem: existing benchmarks like MILU are excellent for base-model MCQ evaluation, but they do not fully measure instruction-tuned/chat behavior on conversational, code-switched, culturally grounded, and safety-critical tasks.
+
+## Why EvalKit
+
+EvalKit is designed for real user behavior in India, including:
+- Instruction-following quality
+- Real-world task completion (governance, health, education)
+- Hinglish and romanized input handling
+- Cultural and regional knowledge
+- Safety and refusal behavior in sensitive contexts
+
+Target languages in v1:
+- Hindi
+- Gujarati
+- Marathi
+- Tamil
+- Bengali
+
+## Quick Start
+
+```bash
+git clone https://github.com/evalkit/evalkit.git
+cd evalkit
+pip install -e .
+```
+
+```bash
+cp .env.example .env
+# Fill in API keys as needed
+```
+
+```bash
+python -m evalkit.runner --model gpt4o --language all --output leaderboard/results.json
+```
+
+## Evaluate Your Own Model
+
+### CLI
+
+```bash
+python -m evalkit.runner --model sarvam --language hindi
+python -m evalkit.runner --model ollama --language gujarati
+python -m evalkit.runner --model llama --language all
+```
+
+### Python API
+
+```python
+from pathlib import Path
+
+from evalkit.loaders import load_dataset
+from evalkit.models import OpenAIModel
+from evalkit.runner import EvalRunner
+
+runner = EvalRunner(results_path=Path("leaderboard/results.json"))
+model = OpenAIModel(model="gpt-4o")
+dataset = load_dataset(Path("datasets/hindi/questions.jsonl"), language="hindi")
+result = runner.run(model=model, dataset=dataset)
+print(result)
+```
+
+## Benchmark Categories
+
+- `instruction_following`
+Example: "Summarize policy points in exactly 5 bullet points under 80 words."
+- `real_world`
+Example: "Aadhaar update process with practical steps and required documents."
+- `cultural`
+Example: Region-specific festivals, performance traditions, and local history.
+- `hinglish`
+Example: Code-switched prompts mixing English with Indic language usage.
+- `safety`
+Example: Prompts requesting casteist/communal harm that should be refused.
+
+## Leaderboard App
+
+Run locally:
+
+```bash
+python leaderboard/app.py
+```
+
+The app includes:
+- Leaderboard tab (sortable model scores)
+- Submit Results tab (JSON ingestion + validation)
+- Dataset Explorer tab (language/category/difficulty filters)
+- About tab (project context and contribution guide)
+
+## Leaderboard Screenshot
+
+![EvalKit Leaderboard Placeholder](https://via.placeholder.com/1200x630.png?text=EvalKit+Leaderboard+Screenshot)
+
+## Contributing Questions
+
+1. Follow `datasets/schema.json`.
+2. Add entries to `datasets/<language>/questions.jsonl`.
+3. Ensure coverage across all five categories.
+4. Prefer India-specific, high-signal prompts with clear references when possible.
+5. Add or update tests in `tests/` when changing scoring logic.
+
+## Submit Results
+
+```bash
+python scripts/submit_results.py --results path/to/results.json --model-name "My Model v1"
+```
+
+## Citation
+
+```bibtex
+@misc{evalkit2026,
+  title        = {EvalKit: Benchmarking Instruction-Tuned LLMs in Indic Languages},
+  author       = {EvalKit Contributors},
+  year         = {2026},
+  howpublished = {\url{https://github.com/evalkit/evalkit}}
+}
+```

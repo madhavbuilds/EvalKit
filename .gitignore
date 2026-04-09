@@ -1,0 +1,15 @@
+﻿__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# model cache
+.cache/huggingface/
+
+# local outputs
+leaderboard/results.local.json
